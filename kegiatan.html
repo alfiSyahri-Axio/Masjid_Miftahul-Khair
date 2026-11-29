@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kegiatan Masjid</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <img src="img/masjid.png" alt="Logo Masjid" class="logo">
+        <h1>Masjid Miftahul-Khair</h1>
+        <p>Sistem Pengelolaan Masjid</p>
+    </header>
+
+    <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="jamaah.html">Jamaah</a>
+        <a href="keuangan.html">Keuangan</a>
+        <a href="kegiatan.html">Kegiatan</a>
+        <a href="index.html">Situs Publik</a>
+        <a href="#" id="btn-keluar">Keluar</a>
+    </nav>
+
+    <main class="konten">
+        <h2>Kegiatan Masjid</h2>
+
+        <form id="form-kegiatan" class="form-data">
+            <label for="nama_kegiatan">Nama Kegiatan</label>
+            <input type="text" id="nama_kegiatan" required>
+
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" required>
+
+            <label for="tempat">Tempat</label>
+            <input type="text" id="tempat">
+
+            <button type="submit" class="btn-simpan" id="btn-simpan">Simpan</button>
+            <button type="button" class="btn-batal" id="btn-batal">Batal</button>
+        </form>
+
+        <div id="daftar-kegiatan"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Masjid Miftahul-Khair</p>
+    </footer>
+
+    <script src="js/umum.js"></script>
+    <script src="js/kegiatan.js"></script>
+</body>
+</html>

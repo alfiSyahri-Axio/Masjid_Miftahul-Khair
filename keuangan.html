@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keuangan Kas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <img src="img/masjid.png" alt="Logo Masjid" class="logo">
+        <h1>Masjid Miftahul-Khair</h1>
+        <p>Sistem Pengelolaan Masjid</p>
+    </header>
+
+    <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="jamaah.html">Jamaah</a>
+        <a href="keuangan.html">Keuangan</a>
+        <a href="kegiatan.html">Kegiatan</a>
+        <a href="index.html">Situs Publik</a>
+        <a href="#" id="btn-keluar">Keluar</a>
+    </nav>
+
+    <main class="konten">
+        <h2>Keuangan Kas</h2>
+
+        <div class="kartu-wadah" style="margin-bottom: 24px;">
+            <div class="kartu">
+                <h3>Saldo Kas</h3>
+                <p id="saldo-halaman">Rp 0</p>
+            </div>
+        </div>
+
+        <form id="form-keuangan" class="form-data">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" required>
+
+            <label for="jenis">Jenis</label>
+            <select id="jenis">
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+            </select>
+
+            <label for="keterangan">Keterangan</label>
+            <input type="text" id="keterangan" required>
+
+            <label for="jumlah">Jumlah (Rp)</label>
+            <input type="number" id="jumlah" min="1" required>
+
+            <button type="submit" class="btn-simpan" id="btn-simpan">Simpan</button>
+            <button type="button" class="btn-batal" id="btn-batal">Batal</button>
+        </form>
+
+        <div id="daftar-keuangan"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Masjid Miftahul-Khair</p>
+    </footer>
+
+    <script src="js/umum.js"></script>
+    <script src="js/keuangan.js"></script>
+</body>
+</html>

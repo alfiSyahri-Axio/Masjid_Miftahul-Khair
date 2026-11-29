@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <img src="img/masjid.png" alt="Logo Masjid" class="logo">
+        <h1>Masjid Miftahul-Khair</h1>
+        <p>Sistem Pengelolaan Masjid</p>
+    </header>
+
+    <main class="konten kotak-login">
+        <h2>Login Admin</h2>
+
+        <form id="form-login" class="form-data">
+            <label for="username">Username</label>
+            <input type="text" id="username" autocomplete="username" required>
+
+            <label for="password">Kata Sandi</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+
+            <p id="pesan-login" class="pesan-galat"></p>
+
+            <button type="submit" class="btn-simpan">Masuk</button>
+        </form>
+
+        <p><a href="index.html">Kembali ke beranda</a></p>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Masjid Miftahul-Khair</p>
+    </footer>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
