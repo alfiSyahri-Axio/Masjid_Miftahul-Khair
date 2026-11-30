@@ -1,0 +1,5 @@
+FROM php:8.3-cli
+RUN docker-php-ext-install pdo_mysql
+WORKDIR /app
+COPY . .
+CMD ["sh", "-c", "php php/init_db.php; php -S 0.0.0.0:${PORT:-8080} -t /app"]
