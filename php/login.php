@@ -23,6 +23,7 @@ try {
     $stmt->execute([$username]);
     $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
+    error_log("Login gagal: " . $e->getMessage());
     http_response_code(500);
     echo json_encode(["error" => "Tabel admin belum tersedia atau terjadi kesalahan database"]);
     exit;
