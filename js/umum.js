@@ -8,7 +8,13 @@ async function bacaRespon(respon) {
         throw new Error("Silakan login terlebih dahulu");
     }
 
-    const hasil = await respon.json();
+    const teks = await respon.text();
+    let hasil;
+    try {
+        hasil = JSON.parse(teks);
+    } catch (e) {
+        throw new Error("Server tidak mengembalikan data (status " + respon.status + "). Pastikan server PHP dan database berjalan.");
+    }
 
     if (!respon.ok) {
         throw new Error(hasil.error || "Terjadi kesalahan");
