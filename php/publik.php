@@ -17,9 +17,38 @@ $bulanIni = $pdo->query(
      WHERE YEAR(tanggal) = YEAR(CURDATE()) AND MONTH(tanggal) = MONTH(CURDATE())"
 )->fetch(PDO::FETCH_ASSOC);
 
+$totalJamaah = (int) $pdo->query("SELECT COUNT(*) FROM jamaah")->fetchColumn();
+
+$daftarJamaah = $pdo->query("SELECT nama, alamat, no_hp FROM jamaah ORDER BY nama ASC")->fetchAll(PDO::FETCH_ASSOC);
+
+$jamaahRahasia = [];
+foreach ($daftarJamaah as $j) {
+    $hp = $j["no_hp"];
+    if (strlen($hp) > 4) {
+        $hp = substr($hp, 0, 4) . str_repeat("*", strlen($hp) - 4);
+    } elseif ($hp !== "") {
+        $hp = str_repeat("*", strlen($hp));
+    }
+
+    $alamat = $j["alamat"];
+    if (mb_strlen($alamat) > 5) {
+        $alamat = mb_substr($alamat, 0, 5) . "***";
+    } elseif ($alamat !== "") {
+        $alamat = "***";
+    }
+
+    $jamaahRahasia[] = [
+        "nama"   => $j["nama"],
+        "alamat" => $alamat,
+        "no_hp"  => $hp
+    ];
+}
+
 echo json_encode([
     "kegiatan" => $kegiatan,
     "saldo" => (float) $saldo,
     "pemasukan_bulan_ini" => (float) $bulanIni["pemasukan"],
-    "pengeluaran_bulan_ini" => (float) $bulanIni["pengeluaran"]
+    "pengeluaran_bulan_ini" => (float) $bulanIni["pengeluaran"],
+    "total_jamaah" => $totalJamaah,
+    "jamaah" => $jamaahRahasia
 ]);

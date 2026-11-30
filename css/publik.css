@@ -353,6 +353,45 @@ body {
     text-align: center;
 }
 
+.grid-jamaah {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+}
+
+.jamaah-kartu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.jamaah-nomor {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--hijau-terang);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.jamaah-info h3 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.jamaah-info p {
+    color: var(--abu);
+    font-size: 0.85rem;
+}
+
 .footer-publik a {
     color: #f1dc8a;
 }

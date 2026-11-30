@@ -205,6 +205,46 @@ function tampilkanKegiatan(daftar) {
     });
 }
 
+function tampilkanJamaah(totalJamaah, daftar) {
+    document.getElementById("total-jamaah-publik").textContent = totalJamaah;
+
+    const wadah = document.getElementById("daftar-jamaah-publik");
+    wadah.innerHTML = "";
+
+    if (daftar.length === 0) {
+        const kosong = document.createElement("p");
+        kosong.className = "kosong";
+        kosong.textContent = "Belum ada data jamaah terdaftar.";
+        wadah.appendChild(kosong);
+        return;
+    }
+
+    daftar.forEach((j, i) => {
+        const kartu = document.createElement("div");
+        kartu.className = "jamaah-kartu";
+
+        const nomor = document.createElement("div");
+        nomor.className = "jamaah-nomor";
+        nomor.textContent = i + 1;
+
+        const info = document.createElement("div");
+        info.className = "jamaah-info";
+
+        const nama = document.createElement("h3");
+        nama.textContent = j.nama;
+
+        const detail = document.createElement("p");
+        const bagian = [];
+        if (j.alamat) bagian.push("📍 " + j.alamat);
+        if (j.no_hp) bagian.push("📱 " + j.no_hp);
+        detail.textContent = bagian.join("  •  ") || "-";
+
+        info.append(nama, detail);
+        kartu.append(nomor, info);
+        wadah.appendChild(kartu);
+    });
+}
+
 function tampilkanKeuangan(data) {
     document.getElementById("kas-saldo").textContent = formatRupiah(data.saldo);
     document.getElementById("kas-masuk").textContent = formatRupiah(data.pemasukan_bulan_ini);
@@ -222,6 +262,7 @@ async function muatPublik() {
         const data = await respon.json();
         tampilkanKegiatan(data.kegiatan);
         tampilkanKeuangan(data);
+        tampilkanJamaah(data.total_jamaah, data.jamaah);
     } catch (galat) {
         elKegiatan.textContent = "Data kegiatan belum bisa dimuat.";
     }
