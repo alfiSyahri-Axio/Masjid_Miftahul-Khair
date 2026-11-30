@@ -58,5 +58,5 @@ try {
         $st->execute([$adminUser, ambilEnv("ADMIN_NAMA") ?? "Administrator", password_hash($adminPass, PASSWORD_DEFAULT)]);
     }
 } catch (PDOException $e) {
-    // Dibiarkan; kesalahan akan muncul pada query berikutnya.
+    error_log("Inisialisasi tabel gagal: " . $e->getMessage());
 }
