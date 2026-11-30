@@ -15,11 +15,7 @@ form.addEventListener("submit", async (e) => {
             })
         });
 
-        const hasil = await respon.json();
-
-        if (!respon.ok) {
-            throw new Error(hasil.error || "Gagal masuk");
-        }
+        await parseJsonRespon(respon);
 
         window.location.href = "dashboard.html";
     } catch (galat) {

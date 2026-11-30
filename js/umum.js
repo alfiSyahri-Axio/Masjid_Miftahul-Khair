@@ -2,19 +2,36 @@ function formatRupiah(angka) {
     return "Rp " + Number(angka).toLocaleString("id-ID");
 }
 
+async function parseJsonRespon(respon) {
+    const teks = await respon.text();
+    let hasil = null;
+
+    if (teks) {
+        try {
+            hasil = JSON.parse(teks);
+        } catch {
+            throw new Error(`Respon server tidak valid (HTTP ${respon.status}). Pastikan dibuka melalui server PHP/XAMPP.`);
+        }
+    }
+
+    if (!respon.ok) {
+        throw new Error(hasil?.error || `Permintaan gagal (HTTP ${respon.status}). Pastikan dibuka melalui server PHP/XAMPP.`);
+    }
+
+    if (!hasil) {
+        throw new Error("Respon server kosong.");
+    }
+
+    return hasil;
+}
+
 async function bacaRespon(respon) {
     if (respon.status === 401) {
         window.location.href = "login.html";
         throw new Error("Silakan login terlebih dahulu");
     }
 
-    const hasil = await respon.json();
-
-    if (!respon.ok) {
-        throw new Error(hasil.error || "Terjadi kesalahan");
-    }
-
-    return hasil;
+    return parseJsonRespon(respon);
 }
 
 async function ambilData(url) {
