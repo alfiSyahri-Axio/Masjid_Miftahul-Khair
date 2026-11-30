@@ -265,6 +265,10 @@ async function muatPublik() {
         tampilkanJamaah(data.total_jamaah, data.jamaah);
     } catch (galat) {
         elKegiatan.textContent = "Data kegiatan belum bisa dimuat.";
+        const elJamaah = document.getElementById("daftar-jamaah-publik");
+        if (elJamaah) {
+            elJamaah.textContent = "Data jamaah belum bisa dimuat.";
+        }
     }
 }
 

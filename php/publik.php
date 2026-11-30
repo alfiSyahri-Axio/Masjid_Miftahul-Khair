@@ -17,30 +17,37 @@ $bulanIni = $pdo->query(
      WHERE YEAR(tanggal) = YEAR(CURDATE()) AND MONTH(tanggal) = MONTH(CURDATE())"
 )->fetch(PDO::FETCH_ASSOC);
 
+function sensorTeks(?string $teks, int $tampil, string $akhiran = "***"): string {
+    $teks = trim($teks ?? "");
+    if ($teks === "") {
+        return "";
+    }
+
+    $karakter = preg_split("//u", $teks, -1, PREG_SPLIT_NO_EMPTY);
+    if ($karakter === false) {
+        return strlen($teks) > $tampil ? substr($teks, 0, $tampil) . $akhiran : $akhiran;
+    }
+
+    if (count($karakter) > $tampil) {
+        return implode("", array_slice($karakter, 0, $tampil)) . $akhiran;
+    }
+
+    return $akhiran;
+}
+
 $totalJamaah = (int) $pdo->query("SELECT COUNT(*) FROM jamaah")->fetchColumn();
 
 $daftarJamaah = $pdo->query("SELECT nama, alamat, no_hp FROM jamaah ORDER BY nama ASC")->fetchAll(PDO::FETCH_ASSOC);
 
 $jamaahRahasia = [];
 foreach ($daftarJamaah as $j) {
-    $hp = $j["no_hp"];
-    if (strlen($hp) > 4) {
-        $hp = substr($hp, 0, 4) . str_repeat("*", strlen($hp) - 4);
-    } elseif ($hp !== "") {
-        $hp = str_repeat("*", strlen($hp));
-    }
-
-    $alamat = $j["alamat"];
-    if (mb_strlen($alamat) > 5) {
-        $alamat = mb_substr($alamat, 0, 5) . "***";
-    } elseif ($alamat !== "") {
-        $alamat = "***";
-    }
+    $hp = trim($j["no_hp"] ?? "");
+    $hpSensor = $hp === "" ? "" : sensorTeks($hp, 4, str_repeat("*", max(3, strlen($hp) - 4)));
 
     $jamaahRahasia[] = [
         "nama"   => $j["nama"],
-        "alamat" => $alamat,
-        "no_hp"  => $hp
+        "alamat" => sensorTeks($j["alamat"] ?? "", 5, "***"),
+        "no_hp"  => $hpSensor
     ];
 }
 
