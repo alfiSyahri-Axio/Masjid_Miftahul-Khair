@@ -1,10 +1,10 @@
 <?php
 header("Content-Type: application/json; charset=utf-8");
 
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "masjid_db";
+$host = getenv("DB_HOST") ?: "localhost";
+$user = getenv("DB_USER") ?: "root";
+$pass = getenv("DB_PASS") ?: "";
+$db   = getenv("DB_NAME") ?: "masjid_db";
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
