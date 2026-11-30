@@ -1,0 +1,9 @@
+{
+    "name": "masjid/miftahul-khair",
+    "description": "Sistem Pengelolaan Masjid Miftahul-Khair",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    }
+}
