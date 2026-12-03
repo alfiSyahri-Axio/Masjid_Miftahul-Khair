@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Masjid Miftahul-Khair</title>
+    <title>Login Admin</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
     <header class="header">
         <img src="img/masjid.png" alt="Logo Masjid" class="logo">
         <h1>Masjid Miftahul-Khair</h1>
@@ -14,56 +15,19 @@
     </header>
 
     <main class="konten kotak-login">
-        <h2>Masuk atau Daftar</h2>
-        <p>Pilih jenis akun terlebih dahulu. Jamaah dapat mendaftar; akun pengurus hanya bisa masuk jika sudah didaftarkan.</p>
+        <h2>Login Admin</h2>
 
-        <form id="form-autentikasi" class="form-data">
-            <label for="peran-akun">Jenis akun</label>
-            <select id="peran-akun">
-                <option value="jamaah">Jamaah</option>
-                <option value="admin">Pengurus</option>
-            </select>
+        <form id="form-login" class="form-data">
+            <label for="username">Username</label>
+            <input type="text" id="username" autocomplete="username" required>
 
-            <button type="button" id="masuk-google" class="btn-alternatif" disabled>Masuk dengan Google</button>
+            <label for="password">Kata Sandi</label>
+            <input type="password" id="password" autocomplete="current-password" required>
 
-            <div class="pemisah-login"><span>atau nomor HP</span></div>
-            <label for="nomor-hp">Nomor HP (format internasional, contoh +628123456789)</label>
-            <input type="tel" id="nomor-hp" autocomplete="tel" placeholder="+628123456789">
-            <button type="button" id="kirim-kode" class="btn-alternatif" disabled>Kirim kode OTP</button>
-            <div id="recaptcha-container"></div>
-            <div id="verifikasi-otp" hidden>
-                <label for="kode-otp">Kode OTP</label>
-                <input type="text" id="kode-otp" inputmode="numeric" autocomplete="one-time-code">
-                <button type="button" id="verifikasi-kode" class="btn-simpan" disabled>Verifikasi dan masuk</button>
-            </div>
+            <p id="pesan-login" class="pesan-galat"></p>
 
-            <div class="pemisah-login"><span>atau email dan kata sandi</span></div>
-            <label for="nama-akun">Nama jamaah (untuk pendaftaran baru)</label>
-            <input type="text" id="nama-akun" maxlength="100" autocomplete="name">
-            <label for="email-akun">Email</label>
-            <input type="email" id="email-akun" autocomplete="email">
-            <label for="password-akun">Kata sandi</label>
-            <input type="password" id="password-akun" autocomplete="current-password">
-            <div class="aksi-login">
-                <button type="button" id="masuk-email" class="btn-simpan" disabled>Masuk</button>
-                <button type="button" id="daftar-email" class="btn-alternatif" disabled>Daftar jamaah</button>
-            </div>
-            <button type="button" id="lupa-sandi" class="tautan-tombol" disabled>Lupa sandi?</button>
-            <small>Lupa sandi berlaku untuk akun email dan kata sandi. Akun Google dipulihkan melalui Google; login OTP HP tidak memakai kata sandi.</small>
-            <p id="pesan-login" class="pesan-galat" role="status" aria-live="polite"></p>
-            <p id="status-firebase" class="pesan-info">Memeriksa konfigurasi autentikasi...</p>
+            <button type="submit" class="btn-simpan">Masuk</button>
         </form>
-
-        <details class="login-lama">
-            <summary>Login pengurus lama</summary>
-            <form id="form-login" class="form-data">
-                <label for="username">Username</label>
-                <input type="text" id="username" autocomplete="username" required>
-                <label for="password">Kata sandi</label>
-                <input type="password" id="password" autocomplete="current-password" required>
-                <button type="submit" class="btn-simpan">Masuk dengan akun lama</button>
-            </form>
-        </details>
 
         <p><a href="index.html">Kembali ke beranda</a></p>
     </main>
@@ -73,8 +37,6 @@
     </footer>
 
     <script src="js/umum.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="js/login.js"></script>
 </body>
 </html>
