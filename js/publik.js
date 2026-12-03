@@ -75,32 +75,35 @@ async function ambilJadwal() {
     const sekarang = new Date();
     const tanggal = tanggalApi(sekarang);
     const kunciCache = "jadwal-" + LATITUDE + "-" + LONGITUDE + "-" + tanggal;
+    const infoResmi = "Perhitungan Kemenag RI untuk " + NAMA_LOKASI
+        + ". Waktu bisa berbeda satu sampai dua menit dari jadwal cetak.";
 
-    try {
-        const alamat = "https://api.aladhan.com/v1/timings/" + tanggal
-            + "?latitude=" + LATITUDE
-            + "&longitude=" + LONGITUDE
-            + "&method=" + METODE
-            + "&timezonestring=" + encodeURIComponent(ZONA_WAKTU);
-
-        const respon = await fetch(alamat);
-        if (!respon.ok) throw new Error("Server jadwal membalas status " + respon.status);
-
-        const hasil = await respon.json();
-        jadwalHariIni = hasil.data.timings;
+    const tersimpan = localStorage.getItem(kunciCache);
+    if (tersimpan) {
+        jadwalHariIni = JSON.parse(tersimpan);
         dariCache = false;
-        localStorage.setItem(kunciCache, JSON.stringify(jadwalHariIni));
-        elInfo.textContent = "Perhitungan Kemenag RI untuk " + NAMA_LOKASI
-            + ". Waktu bisa berbeda satu sampai dua menit dari jadwal cetak.";
-    } catch (galat) {
-        console.error("Gagal mengambil jadwal:", galat);
-        const tersimpan = localStorage.getItem(kunciCache);
+        elInfo.textContent = infoResmi;
+    } else {
+        try {
+            const alamatApi = "https://api.aladhan.com/v1/timings/" + tanggal
+                + "?latitude=" + LATITUDE
+                + "&longitude=" + LONGITUDE
+                + "&method=" + METODE
+                + "&timezonestring=" + encodeURIComponent(ZONA_WAKTU);
 
-        if (tersimpan) {
-            jadwalHariIni = JSON.parse(tersimpan);
-            dariCache = true;
-            elInfo.textContent = "Tidak terhubung ke server jadwal. Menampilkan jadwal yang tersimpan hari ini.";
-        } else {
+            let respon = await fetch(alamatApi).catch(() => null);
+            if (!respon || !respon.ok) {
+                respon = await fetch("php/jadwal.php?tanggal=" + encodeURIComponent(tanggal));
+            }
+            if (!respon.ok) throw new Error("Server jadwal membalas status " + respon.status);
+
+            const hasil = await respon.json();
+            jadwalHariIni = hasil.data.timings;
+            dariCache = false;
+            localStorage.setItem(kunciCache, JSON.stringify(jadwalHariIni));
+            elInfo.textContent = infoResmi;
+        } catch (galat) {
+            console.error("Gagal mengambil jadwal:", galat);
             jadwalHariIni = null;
             tanggalDimuat = tanggal;
             elInfo.textContent = "Jadwal belum bisa dimuat. Periksa koneksi internet lalu muat ulang halaman.";
