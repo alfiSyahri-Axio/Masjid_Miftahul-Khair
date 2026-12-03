@@ -9,11 +9,11 @@ if ($metode === "GET") {
     $cari = trim($_GET["cari"] ?? "");
 
     if ($cari === "") {
-        $stmt = $pdo->query("SELECT * FROM jamaah ORDER BY id DESC");
+        $stmt = $pdo->query("SELECT id, nama, alamat, no_hp FROM jamaah ORDER BY id DESC");
     } else {
         $kata = "%" . $cari . "%";
         $stmt = $pdo->prepare(
-            "SELECT * FROM jamaah WHERE nama LIKE ? OR alamat LIKE ? OR no_hp LIKE ? ORDER BY nama ASC"
+            "SELECT id, nama, alamat, no_hp FROM jamaah WHERE nama LIKE ? OR alamat LIKE ? OR no_hp LIKE ? ORDER BY nama ASC"
         );
         $stmt->execute([$kata, $kata, $kata]);
     }

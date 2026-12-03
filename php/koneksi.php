@@ -46,7 +46,7 @@ try {
 
 // Buat tabel jika belum ada dan siapkan akun admin awal dari variabel lingkungan.
 try {
-    $pdo->exec("CREATE TABLE IF NOT EXISTS jamaah (id INT AUTO_INCREMENT PRIMARY KEY, nama VARCHAR(100) NOT NULL, alamat VARCHAR(255), no_hp VARCHAR(20))");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS jamaah (id INT AUTO_INCREMENT PRIMARY KEY, nama VARCHAR(100) NOT NULL, alamat VARCHAR(255), no_hp VARCHAR(20), email VARCHAR(254) NULL, firebase_uid VARCHAR(128) NULL UNIQUE)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS keuangan (id INT AUTO_INCREMENT PRIMARY KEY, tanggal DATE NOT NULL, jenis ENUM('pemasukan','pengeluaran') NOT NULL, keterangan VARCHAR(255) NOT NULL, jumlah DECIMAL(12,2) NOT NULL)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS kegiatan (id INT AUTO_INCREMENT PRIMARY KEY, nama_kegiatan VARCHAR(150) NOT NULL, tanggal DATE NOT NULL, tempat VARCHAR(150))");
     // Tabel admin lama dengan skema berbeda (tanpa kolom username) disimpan sebagai admin_lama, bukan dihapus.
@@ -54,7 +54,25 @@ try {
     if ($adaAdmin && !$pdo->query("SHOW COLUMNS FROM admin LIKE 'username'")->fetchColumn()) {
         $pdo->exec("RENAME TABLE admin TO admin_lama");
     }
-    $pdo->exec("CREATE TABLE IF NOT EXISTS admin (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) NOT NULL UNIQUE, nama VARCHAR(100) NOT NULL, password_hash VARCHAR(255) NOT NULL)");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS admin (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) NOT NULL UNIQUE, nama VARCHAR(100) NOT NULL, password_hash VARCHAR(255) NOT NULL, email VARCHAR(254) NULL, no_hp VARCHAR(20) NULL, firebase_uid VARCHAR(128) NULL UNIQUE)");
+
+    foreach ([
+        "jamaah" => [
+            "email" => "ALTER TABLE jamaah ADD COLUMN email VARCHAR(254) NULL",
+            "firebase_uid" => "ALTER TABLE jamaah ADD COLUMN firebase_uid VARCHAR(128) NULL UNIQUE"
+        ],
+        "admin" => [
+            "email" => "ALTER TABLE admin ADD COLUMN email VARCHAR(254) NULL",
+            "no_hp" => "ALTER TABLE admin ADD COLUMN no_hp VARCHAR(20) NULL",
+            "firebase_uid" => "ALTER TABLE admin ADD COLUMN firebase_uid VARCHAR(128) NULL UNIQUE"
+        ]
+    ] as $tabel => $kolomTabel) {
+        foreach ($kolomTabel as $kolom => $sqlTambah) {
+            if (!$pdo->query("SHOW COLUMNS FROM `$tabel` LIKE " . $pdo->quote($kolom))->fetchColumn()) {
+                $pdo->exec($sqlTambah);
+            }
+        }
+    }
 
     $adminUser = ambilEnv("ADMIN_USERNAME");
     $adminPass = ambilEnv("ADMIN_PASSWORD");
