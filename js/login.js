@@ -1,6 +1,18 @@
 const form = document.getElementById("form-login");
 const pesan = document.getElementById("pesan-login");
 
+async function cekSesiAdmin() {
+    try {
+        const respon = await fetch("php/cek_sesi.php", { cache: "no-store" });
+        const sesi = await parseJsonRespon(respon);
+        if (sesi.admin_login) {
+            window.location.href = "dashboard.html";
+        }
+    } catch {
+        // Biarkan halaman login tetap tampil jika pengecekan sesi gagal
+    }
+}
+
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     pesan.textContent = "";
@@ -22,3 +34,5 @@ form.addEventListener("submit", async (e) => {
         pesan.textContent = galat.message;
     }
 });
+
+cekSesiAdmin();

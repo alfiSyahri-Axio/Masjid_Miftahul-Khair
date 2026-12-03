@@ -272,8 +272,29 @@ async function muatPublik() {
     }
 }
 
+async function muatStatusSesi() {
+    try {
+        const respon = await fetch("php/cek_sesi.php", { cache: "no-store" });
+        if (!respon.ok) return;
+        const sesi = await respon.json();
+
+        if (sesi.admin_login) {
+            ["tombol-login-pengurus", "footer-login-pengurus"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.href = "dashboard.html";
+                    el.textContent = "Dashboard Pengurus";
+                }
+            });
+        }
+    } catch {
+        // Abaikan jika pengecekan sesi gagal
+    }
+}
+
 ambilJadwal();
 muatPublik();
+muatStatusSesi();
 
 setInterval(tick, 1000);
 
